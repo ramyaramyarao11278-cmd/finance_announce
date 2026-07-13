@@ -1,0 +1,4 @@
+# Demo-only dependencies (install into project venv)
+streamlit>=1.32
+plotly>=5.18
+pandas>=2.0

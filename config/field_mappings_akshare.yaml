@@ -1,0 +1,44 @@
+# AKShare Eastmoney financial statement field mappings (draft)
+# Verified against customer samples on 2026-07-12 with akshare 1.18.64
+#
+# Notes:
+# - Values are in CNY yuan.
+# - Prefer exact codes below; avoid *_YOY derivative columns.
+# - Eastmoney sometimes uses odd spellings (e.g. UNASSIGN_RPOFIT).
+
+akshare_version: "1.18.64"
+
+symbols:
+  贵州茅台: SH600519
+  紫金矿业: SH601899
+  TCL智家: SZ002668   # NOT 000921 (海信家电)
+
+balance:
+  货币资金: MONETARYFUNDS
+  交易性金融资产: TRADE_FINASSET_NOTFVTPL   # TRADE_FINASSET often NaN
+  应收账款: ACCOUNTS_RECE
+  存货: INVENTORY
+  固定资产: FIXED_ASSET
+  无形资产: INTANGIBLE_ASSET
+  商誉: GOODWILL
+  短期借款: SHORT_LOAN
+  应付账款: ACCOUNTS_PAYABLE
+  未分配利润: UNASSIGN_RPOFIT              # literal EM spelling
+
+profit:
+  营业总收入: TOTAL_OPERATE_INCOME
+  营业成本: OPERATE_COST                   # not TOTAL_OPERATE_COST
+  净利润: NETPROFIT
+  归属于母公司股东的净利润: PARENT_NETPROFIT
+  基本每股收益: BASIC_EPS
+
+cash:
+  经营活动产生的现金流量净额: NETCASH_OPERATE
+  投资活动产生的现金流量净额: NETCASH_INVEST
+  筹资活动产生的现金流量净额: NETCASH_FINANCE
+  期末现金及现金等价物余额: END_CASH         # not END_CASH_EQUIVALENTS
+
+extras:
+  主营构成_分行业产品: stock_zygc_em
+  前十大股东: stock_gdfx_top_10_em
+  主要股东备选: stock_main_stock_holder

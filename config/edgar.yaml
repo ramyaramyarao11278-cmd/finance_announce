@@ -1,0 +1,21 @@
+# SEC EDGAR — placeholder for phase 2
+source: edgar
+market: US
+enabled: false
+
+endpoints:
+  # TODO: fill when implementing edgar_collector
+  submissions: "https://data.sec.gov/submissions/"
+  archives: "https://www.sec.gov/Archives/edgar/"
+
+headers:
+  # SEC requires a descriptive User-Agent with contact email
+  user_agent: "finance_announce research bot contact@example.com"
+
+rate_limit:
+  # SEC fair-access: keep well under 10 req/s
+  min_interval_seconds: 0.2
+  max_retries: 3
+
+notes:
+  - "Collector is a stub inheriting BaseCollector; not implemented in phase 1."

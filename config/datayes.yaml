@@ -1,0 +1,46 @@
+# Datayes / 萝卜投研 — 一致预期（分析师预期）API
+# Verified 2026-07-13 via CDP capture on robo.datayes.com
+# Auth: login required (code=-403 Need login without cookies).
+# Cookie file: config/datayes_cookies.json (gitignored); refresh via CDP when expired.
+
+source: datayes
+market: CN
+
+endpoints:
+  gateway: "https://gw.datayes.com"
+  # Yearly consensus table (maps to UI「最新预测」grid)
+  consensus: "/rrp_adventure/web/stockModel/v3/consensus"
+  # Header blurb: analyst/report counts + focal year actuals
+  summary: "/rrp_adventure/web/stockModel/v3/authorEvaluateSummary"
+  # Chart series / broker detail (HAR 2026-07-13; implemented)
+  consensus_line: "/rrp_adventure/web/stockModel/v3/consensusLine"
+  author_evaluate: "/rrp_adventure/web/stockModel/v3/authorEvaluate"
+  # 主营构成: path embeds ticker; classificationCd 1行业/2产品/3地区
+  main_composition: "/rrp_adventure/web/stockFinancial/getMainComposition/{ticker}"
+  stock_search: "/rrp_adventure/web/stocks"
+
+query:
+  # consensus / summary: GET ?ticker=300251
+  # consensusLine: GET ?ticker=&category=PROFIT  (one call carries all 3 metrics)
+  # authorEvaluate: POST JSON, paginate pageNow until totalPage
+
+units:
+  # API income/profit are 万元; UI「百万」= API/100; we store 元 (= API * 10000)
+  income_profit_api: "万元"
+  store_as: "元"
+
+headers:
+  referer: "https://robo.datayes.com/"
+  accept: "application/json, text/plain, */*"
+
+cookies_path: "./config/datayes_cookies.json"
+
+rate_limit:
+  min_interval_seconds: 0.8
+  max_retries: 3
+
+smoke:
+  tickers:
+    - "300251"   # 光线传媒 — screenshot golden
+    - "601899"
+    - "002668"

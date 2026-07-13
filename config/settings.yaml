@@ -1,0 +1,38 @@
+# Global settings for finance_announce (phase 1)
+
+database:
+  # Overridden by DATABASE_URL env if set
+  url: "sqlite:///./data/db/announce.db"
+  echo: false
+
+paths:
+  archive_root: "./data/archives"
+  log_dir: "./logs"
+
+http:
+  timeout_seconds: 30
+  max_retries: 3
+  retry_backoff_seconds: 1.5
+  request_interval_seconds: 0.8
+  user_agent: >-
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+    AppleWebKit/537.36 (KHTML, like Gecko)
+    Chrome/150.0.0.0 Safari/537.36
+  # Polite header only; cninfo static CDN does not require Referer
+  referer: "https://www.cninfo.com.cn/"
+
+sync:
+  # Page size for list APIs
+  default_page_size: 30
+
+# Smoke-test / seed companies (A-share, market CN)
+smoke_companies:
+  - code: "000001"
+    name: "平安银行"
+    exchange: "SZSE"
+  - code: "600519"
+    name: "贵州茅台"
+    exchange: "SSE"
+  - code: "300750"
+    name: "宁德时代"
+    exchange: "SZSE"

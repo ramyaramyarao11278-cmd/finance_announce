@@ -1,0 +1,99 @@
+# Cninfo (巨潮资讯网) — verified phase-1 API specs
+# Role: announcement archive + qualitative fallback (parallel to AKShare fundamentals)
+
+source: cninfo
+market: CN
+
+endpoints:
+  # Company code → orgId dictionary (contains both SZ and SH A-shares)
+  # Do NOT invent orgId by prefixing gssz/gssh + code; always resolve from this file.
+  stock_list: "https://www.cninfo.com.cn/new/data/szse_stock.json"
+  announcement_query: "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+  # Static CDN (no Referer check; no Content-Disposition)
+  static_base: "https://static.cninfo.com.cn/"
+
+query_defaults:
+  tabName: fulltext
+  pageSize: 30
+  pageNum: 1
+  category: ""
+  seDate: ""
+  searchkey: ""
+  secid: ""
+  sortName: ""
+  sortType: ""
+  isHLtitle: "true"
+
+# Verified company-page defaults (CDP). stock=code,orgId is the real filter;
+# plate fine-grain (szcy/shmb) does not change per-company totals.
+market_params:
+  SZSE:
+    column: szse
+    plate: sz          # verified (000001 / 002668 / 300750 company page)
+  SSE:
+    column: sse
+    plate: sh          # verified (600519); NOT shmb
+  # 待确认: BJ / third-board column/plate
+  BJ:
+    column: ""         # 待确认
+    plate: ""          # 待确认
+  DEFAULT:
+    column: szse
+    plate: sz
+
+# Heuristic: code prefix → exchange (only for choosing column/plate AFTER orgId is resolved)
+code_exchange_hints:
+  "000": SZSE
+  "001": SZSE
+  "002": SZSE
+  "003": SZSE
+  "300": SZSE
+  "301": SZSE
+  "600": SSE
+  "601": SSE
+  "603": SSE
+  "605": SSE
+  "688": SSE
+
+# Periodic report category codes (verified 2026-07 via API for 000001).
+# Join with ';' when requesting multiple. Empty category = all types.
+periodic_report_categories:
+  - category_ndbg_szsh      # 年报
+  - category_bndbg_szsh     # 半年报
+  - category_yjdbg_szsh     # 一季报
+  - category_sjdbg_szsh     # 三季报
+
+# Optional post-fetch title filters (applied in app layer)
+title_include_keywords: []   # empty = keep all rows returned by category/seDate
+title_exclude_keywords:
+  - 摘要
+  - 英文
+  - 取消
+  - 已取消
+
+# Correction soft-history (simple keyword rules only; Phase 1.1: smarter linking)
+correction_title_keywords:
+  - 更正
+  - 修订
+
+headers:
+  content_type: "application/x-www-form-urlencoded; charset=UTF-8"
+  # Auth: none. No Cookie / Token / Authorization / CAS / captcha.
+
+download:
+  use_content_disposition: false
+  send_referer: true
+  # Phase 1.1 TODO: resume via Accept-Ranges
+  resume_download: false
+
+rate_limit:
+  min_interval_seconds: 0.8
+  max_retries: 3
+
+# Smoke defaults (scripts/smoke_cninfo.py)
+smoke:
+  se_date_from: "2024-01-01"
+  max_pages: 2
+  page_size: 30
+  use_periodic_categories: true
+  exclude_summary_english: true

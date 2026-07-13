@@ -1,0 +1,37 @@
+# Source field → internal field mappings (extend as new sources are added)
+
+cninfo:
+  list_item:
+    source_announcement_id: announcementId
+    title: announcementTitle
+    publish_time_ms: announcementTime
+    source_type_code: announcementType
+    file_type: adjunctType
+    file_relative_url: adjunctUrl
+    sec_code: secCode
+    org_id: orgId
+    sec_name: secName
+
+  # announcementType may contain multiple codes joined by "||"
+  type_code_separator: "||"
+
+  # Title keywords used by cleaning layer to flag corrections (no parent id from API)
+  correction_title_keywords:
+    - "更正"
+    - "修订"
+
+  # Rough map from common cninfo category keys / type fragments → internal codes
+  # Expand over time; unknown codes still stored via announcement_types.source_type_code
+  type_code_map:
+    "010301": ANNUAL_REPORT
+    "010305": QUARTERLY_REPORT
+    category_ndbg_szsh: ANNUAL_REPORT
+    category_bndbg_szsh: SEMI_ANNUAL_REPORT
+    category_yjdbg_szsh: Q1_REPORT
+    category_sjdbg_szsh: Q3_REPORT
+
+edgar:
+  list_item:
+    source_announcement_id: accessionNumber
+    title: primaryDocument
+    # TODO: phase 2
